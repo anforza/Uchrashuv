@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charosim 💞</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose:    #FF4D8C;
+    --pink:    #FF80B4;
+    --lavender:#C97BFF;
+    --peach:   #FFB347;
+    --gold:    #FFD700;
+    --deep:    #1A0A2E;
+    --card-bg: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--deep);
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .page.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  /* ══════════════════════════
+     PAGE 1  –  TO'y savoli
+  ══════════════════════════ */
+  #page1 {
+    background: radial-gradient(ellipse at 30% 20%, #3d0050 0%, #1A0A2E 60%),
+                radial-gradient(ellipse at 80% 80%, #50002a 0%, transparent 60%);
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  /* floating hearts bg */
+  .hearts-bg { position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .heart-float {
+    position: absolute;
+    font-size: 1.4rem;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: .7; }
+    100% { transform: translateY(-10vh)  rotate(360deg); opacity: 0; }
+  }
+
+  .page1-content { position: relative; z-index: 2; max-width: 600px; }
+
+  .emoji-top { font-size: 3.5rem; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+
+  .page1-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1.35;
+    background: linear-gradient(135deg, #FF80B4, #FFD700, #C97BFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 20px 0 40px;
+    text-shadow: none;
+  }
+
+  .btn-group { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+
+  .btn-yes {
+    padding: 18px 48px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    background: linear-gradient(135deg, #FF4D8C, #FF80B4);
+    color: #fff;
+    box-shadow: 0 8px 32px rgba(255,77,140,.45);
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-yes:hover { transform: scale(1.07); box-shadow: 0 12px 40px rgba(255,77,140,.6); }
+  .btn-yes:active { transform: scale(.97); }
+
+  .btn-no {
+    padding: 16px 40px;
+    border: 2px solid rgba(255,255,255,.25);
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    background: rgba(255,255,255,.06);
+    color: rgba(255,255,255,.3);
+    cursor: default;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+
+  /* ══════════════════════════
+     PAGE 2  –  Qayerga boramiz
+  ══════════════════════════ */
+  #page2 {
+    background: radial-gradient(ellipse at 50% 0%, #1a003a 0%, #0d0020 50%),
+                radial-gradient(ellipse at 80% 100%, #3a0040 0%, transparent 60%);
+    padding: 40px 20px 80px;
+    text-align: center;
+  }
+
+  .page2-header { position: relative; z-index: 2; margin-bottom: 36px; }
+  .page2-header .emoji-top { font-size: 3rem; }
+  .page2-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 4.5vw, 2rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #FFB347, #FF80B4, #C97BFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-top: 12px;
+  }
+
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .option-btn {
+    padding: 18px 24px;
+    border-radius: 20px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, opacity .4s;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.4;
+  }
+  .option-btn:hover { transform: translateX(6px) scale(1.02); }
+  .option-btn .opt-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+  .opt1 { background: linear-gradient(135deg, #FF6B35, #FF8C42); color: #fff; box-shadow: 0 6px 24px rgba(255,107,53,.3); }
+  .opt2 { background: linear-gradient(135deg, #6C63FF, #A18CFF); color: #fff; box-shadow: 0 6px 24px rgba(108,99,255,.3); }
+  .opt3 { background: linear-gradient(135deg, #E91E8C, #FF4DCC); color: #fff; box-shadow: 0 6px 24px rgba(233,30,140,.3); }
+  .opt4 {
+    background: linear-gradient(135deg, #FFD700, #FF8C42);
+    color: #1A0A2E;
+    box-shadow: 0 6px 24px rgba(255,215,0,.4);
+    display: none;
+  }
+  .opt4.visible { display: flex; animation: popIn .5s cubic-bezier(.34,1.56,.64,1); }
+
+  @keyframes popIn {
+    0%  { transform: scale(0) rotate(-5deg); opacity:0; }
+    100%{ transform: scale(1) rotate(0deg);  opacity:1; }
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.75);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  .modal-card {
+    background: linear-gradient(145deg, #1e0638, #2a0a4e);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 28px;
+    padding: 40px 30px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    animation: slideUp .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes slideUp { from{transform:translateY(60px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+  .modal-emoji { font-size: 3.5rem; margin-bottom: 12px; display: block; }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  .modal-anim { font-size: 2.5rem; margin: 10px 0; }
+  .modal-close {
+    margin-top: 24px;
+    padding: 12px 36px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #FF4D8C, #C97BFF);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .modal-close:hover { transform: scale(1.05); }
+
+  /* sun animation */
+  .sun-anim {
+    width: 70px; height: 70px;
+    background: radial-gradient(circle, #FFD700 40%, #FF8C00 100%);
+    border-radius: 50%;
+    margin: 10px auto;
+    box-shadow: 0 0 0 8px rgba(255,200,0,.2), 0 0 0 16px rgba(255,200,0,.1);
+    animation: sunPulse 1.5s ease-in-out infinite;
+  }
+  @keyframes sunPulse {
+    0%,100%{box-shadow:0 0 0 8px rgba(255,200,0,.2),0 0 0 16px rgba(255,200,0,.1)}
+    50%{box-shadow:0 0 0 14px rgba(255,200,0,.3),0 0 0 28px rgba(255,200,0,.15)}
+  }
+  .heat-waves span {
+    display: inline-block;
+    margin: 0 3px;
+    font-size: 1.8rem;
+    animation: wave 1.2s ease-in-out infinite;
+  }
+  .heat-waves span:nth-child(2){animation-delay:.2s}
+  .heat-waves span:nth-child(3){animation-delay:.4s}
+  @keyframes wave { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  /* money animation */
+  .money-fly { font-size: 2rem; animation: flyAway 1.5s ease-in-out infinite; }
+  @keyframes flyAway {
+    0%  {transform:translateX(0) rotate(0); opacity:1}
+    100%{transform:translateX(80px) rotate(20deg); opacity:0}
+  }
+  .cry-emoji { font-size: 3rem; animation: shake .5s ease-in-out infinite alternate; }
+  @keyframes shake { from{transform:rotate(-5deg)} to{transform:rotate(5deg)} }
+
+  /* haram animation */
+  .halo { font-size: 3rem; animation: haloSpin 2s linear infinite; display:inline-block; }
+  @keyframes haloSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  .angel-bounce { font-size: 2.5rem; animation: bounce 1s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+  /* ══════════════════════════
+     PAGE 3  –  Unashtiramiz
+  ══════════════════════════ */
+  #page3 {
+    background: radial-gradient(ellipse at 40% 30%, #2d0040 0%, #0d001a 70%);
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+  }
+
+  .page3-content { position: relative; z-index: 2; max-width: 560px; }
+
+  .ring-anim {
+    font-size: 5rem;
+    display: inline-block;
+    animation: ringGlow 2s ease-in-out infinite;
+    margin-bottom: 10px;
+  }
+  @keyframes ringGlow {
+    0%,100%{transform:scale(1) rotate(-5deg); filter:drop-shadow(0 0 8px #FFD700)}
+    50%{transform:scale(1.12) rotate(5deg); filter:drop-shadow(0 0 20px #FFD700)}
+  }
+
+  .page3-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #FFD700, #FF80B4, #C97BFF, #FF80B4);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradShift 4s linear infinite;
+    line-height: 1.4;
+    margin: 16px 0 32px;
+  }
+  @keyframes gradShift { 0%{background-position:0%} 100%{background-position:300%} }
+
+  .confetti-area { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 14px;
+    border-radius: 2px;
+    animation: confettiFall linear infinite;
+  }
+  @keyframes confettiFall {
+    0%  { transform: translateY(-20px) rotate(0deg); opacity:1; }
+    100%{ transform: translateY(110vh) rotate(720deg); opacity:.3; }
+  }
+
+  .hearts-row { font-size: 2.5rem; margin-top: 24px; animation: pulse 2s ease-in-out infinite; }
+
+  /* ── STARS BACKGROUND ── */
+  .stars { position: fixed; inset:0; pointer-events:none; z-index:0; }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%,100%{opacity:.1;transform:scale(1)}
+    50%{opacity:.9;transform:scale(1.4)}
+  }
+
+  /* ── FIREWORKS ── */
+  .firework {
+    position: absolute;
+    pointer-events: none;
+  }
+  .spark {
+    position: absolute;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    animation: spark .8s ease-out forwards;
+  }
+  @keyframes spark {
+    0%  { transform: translate(0,0) scale(1); opacity:1; }
+    100%{ transform: var(--tx) scale(0); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ FLOATING HEARTS BG ════════════════ -->
+<div class="hearts-bg" id="heartsBg"></div>
+<div class="stars" id="stars"></div>
+
+<!-- ══════════════════════════════════
+     PAGE 1
+══════════════════════════════════ -->
+<div class="page active" id="page1">
+  <div class="page1-content">
+    <div class="emoji-top">💍</div>
+    <h1 class="page1-title">Sevgilim, Charosim,<br>to'yimiz 2026-2027 yillarda<br>bo'ladi to'g'rimi? 😁</h1>
+    <div class="btn-group">
+      <button class="btn-yes" onclick="goPage2()">💕 Albatta ha, sevgilim!</button>
+      <button class="btn-no" id="btnNo">❌ Yo'q, o'qishimni tugatishim kerak</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 2
+══════════════════════════════════ -->
+<div class="page" id="page2">
+  <div class="page2-header">
+    <div class="emoji-top">💞</div>
+    <h2 class="page2-title">Keyingi uchrashuvimizda<br>qayerga boramiz? 💞</h2>
+  </div>
+
+  <div class="options-grid">
+    <button class="option-btn opt1" onclick="openModal('hot')">
+      <span class="opt-icon">🌭</span>
+      <span>Gafur G'ulom ko'chasida skameykada hot-dog yeb o'tiramiz</span>
+    </button>
+    <button class="option-btn opt2" onclick="openModal('sushi')">
+      <span class="opt-icon">🍣</span>
+      <span>Restoranda sushi yeymiz</span>
+    </button>
+    <button class="option-btn opt3" id="opt3Btn" onclick="openModal('hotel')">
+      <span class="opt-icon">🏨</span>
+      <span>Hotel arenda qilamiz</span>
+    </button>
+    <button class="option-btn opt4" id="opt4Btn" onclick="goPage3()">
+      <span class="opt-icon">🌹</span>
+      <span>Undan ko'ra meni fikrimni eshiting...</span>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 3
+══════════════════════════════════ -->
+<div class="page" id="page3">
+  <div class="confetti-area" id="confettiArea"></div>
+  <div class="page3-content">
+    <div class="ring-anim">💍</div>
+    <p style="font-size:2.2rem;margin-bottom:8px;">🫂💞💋</p>
+    <h2 class="page3-title">Bir-birimizga keyingi ko'rishganimizcha unashtirilaylik, hammasini birga qilamiz 🫂💞💋</h2>
+    <div class="hearts-row">💕 💖 💗 💓 💞</div>
+    <p style="margin-top:28px;font-size:1.1rem;opacity:.75;font-style:italic;">Charosim, seni sevaman ♾️</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MODALS
+══════════════════════════════════ -->
+
+<!-- HOT DOG -->
+<div class="modal-overlay" id="modal-hot">
+  <div class="modal-card">
+    <span class="modal-emoji">☀️</span>
+    <h3 class="modal-title">Havo juda issiqku! 🥵</h3>
+    <div class="sun-anim"></div>
+    <div class="heat-waves"><span>🔥</span><span>🌡️</span><span>🔥</span></div>
+    <p style="margin-top:14px;opacity:.8;font-size:.95rem;">Tashqarida +40° — skameykaga o'tirsak eritib yuboradi! 😅</p>
+    <button class="modal-close" onclick="closeModal('hot')">Yaxshi, keyingisini tanlaymiz 😅</button>
+  </div>
+</div>
+
+<!-- SUSHI -->
+<div class="modal-overlay" id="modal-sushi">
+  <div class="modal-card">
+    <span class="modal-emoji">💸</span>
+    <h3 class="modal-title">Pulim yo'qku sushiga! 😭</h3>
+    <div style="display:flex;justify-content:center;gap:8px;margin:10px 0">
+      <span class="money-fly">💵</span>
+      <span class="money-fly" style="animation-delay:.3s">💶</span>
+      <span class="money-fly" style="animation-delay:.6s">💴</span>
+    </div>
+    <span class="cry-emoji">😭</span>
+    <p style="margin-top:14px;opacity:.8;font-size:.95rem;">Hamyon quruq, sushi emas, suv ham qimmat 😂</p>
+    <button class="modal-close" onclick="closeModal('sushi')">Tushunarli, boshqasi 🙈</button>
+  </div>
+</div>
+
+<!-- HOTEL -->
+<div class="modal-overlay" id="modal-hotel">
+  <div class="modal-card">
+    <span class="modal-emoji">🕌</span>
+    <h3 class="modal-title">It's haram, bro! 😇</h3>
+    <div>
+      <span class="angel-bounce">😇</span>
+      <span class="halo" style="font-size:1.8rem;margin-left:4px;">😈</span>
+    </div>
+    <p style="margin:12px 0;opacity:.8;font-size:.95rem;">Avval nikohi halol, keyin... keyini bularni gapirmaymiz 😂🙈</p>
+    <button class="modal-close" onclick="closeModal('hotel')">Xo'p, tushundim 😇</button>
+  </div>
+</div>
+
+<script>
+/* ── STARS ── */
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 80; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 3 + 1;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    top:${Math.random()*100}%;
+    left:${Math.random()*100}%;
+    animation-duration:${2+Math.random()*4}s;
+    animation-delay:${Math.random()*3}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+/* ── FLOATING HEARTS ── */
+const heartsBg = document.getElementById('heartsBg');
+const heartEmojis = ['💕','💖','💗','💓','💞','🌸','✨','💫','🌹'];
+for (let i = 0; i < 18; i++) {
+  const h = document.createElement('div');
+  h.className = 'heart-float';
+  h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  h.style.cssText = `
+    left:${Math.random()*100}%;
+    animation-duration:${8+Math.random()*10}s;
+    animation-delay:${Math.random()*10}s;
+    font-size:${1+Math.random()*1.5}rem;
+  `;
+  heartsBg.appendChild(h);
+}
+
+/* ── SHOW NO BUTTON ── */
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const no = document.getElementById('btnNo');
+    no.style.opacity = '1';
+  }, 800);
+});
+
+/* ── PAGE NAVIGATION ── */
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goPage2() {
+  // heart burst on click
+  burstHearts();
+  setTimeout(() => goPage('page2'), 400);
+}
+
+function goPage3() {
+  goPage('page3');
+  setTimeout(startConfetti, 300);
+  setTimeout(startFireworks, 600);
+}
+
+/* ── MODAL LOGIC ── */
+let hotDone = false, sushiDone = false, hotelDone = false;
+
+function openModal(type) {
+  document.getElementById('modal-' + type).classList.add('open');
+}
+function closeModal(type) {
+  document.getElementById('modal-' + type).classList.remove('open');
+  if (type === 'hot')   hotDone   = true;
+  if (type === 'sushi') sushiDone = true;
+  if (type === 'hotel') hotelDone = true;
+  if (hotDone && sushiDone && hotelDone) {
+    showOpt4();
+  }
+}
+
+function showOpt4() {
+  const btn = document.getElementById('opt4Btn');
+  btn.style.display = 'flex';
+  btn.classList.add('visible');
+}
+
+/* ── HEART BURST ── */
+function burstHearts() {
+  for (let i = 0; i < 12; i++) {
+    const h = document.createElement('div');
+    h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    h.style.cssText = `
+      position:fixed;
+      left:50%; top:50%;
+      font-size:${1.5+Math.random()}rem;
+      pointer-events:none;
+      z-index:999;
+      animation: burst${i} .7s ease-out forwards;
+    `;
+    const angle = (i/12)*360;
+    const dist = 60+Math.random()*80;
+    const tx = Math.cos(angle*Math.PI/180)*dist + 'px';
+    const ty = Math.sin(angle*Math.PI/180)*dist + 'px';
+    const keyframes = `@keyframes burst${i} {
+      0%{transform:translate(-50%,-50%) scale(.5);opacity:1}
+      100%{transform:translate(calc(-50% + ${tx}),calc(-50% + ${ty})) scale(1.2);opacity:0}
+    }`;
+    const style = document.createElement('style');
+    style.textContent = keyframes;
+    document.head.appendChild(style);
+    document.body.appendChild(h);
+    setTimeout(() => { h.remove(); style.remove(); }, 800);
+  }
+}
+
+/* ── CONFETTI ── */
+function startConfetti() {
+  const area = document.getElementById('confettiArea');
+  const colors = ['#FF4D8C','#FFD700','#C97BFF','#FF80B4','#00E5FF','#FFB347'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${3+Math.random()*4}s;
+      animation-delay:${Math.random()*3}s;
+      width:${6+Math.random()*8}px;
+      height:${10+Math.random()*8}px;
+      transform:rotate(${Math.random()*360}deg);
+    `;
+    area.appendChild(c);
+  }
+}
+
+/* ── FIREWORKS ── */
+function startFireworks() {
+  function bang() {
+    const fw = document.createElement('div');
+    fw.className = 'firework';
+    fw.style.cssText = `
+      position:fixed;
+      left:${20+Math.random()*60}%;
+      top:${10+Math.random()*50}%;
+      z-index:999; pointer-events:none;
+    `;
+    const colors = ['#FFD700','#FF4D8C','#C97BFF','#00E5FF','#FF80B4'];
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement('div');
+      s.className = 'spark';
+      const angle = (i/16)*360;
+      const dist = 60+Math.random()*40;
+      const tx = `${Math.cos(angle*Math.PI/180)*dist}px,${Math.sin(angle*Math.PI/180)*dist}px`;
+      s.style.cssText = `
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        --tx: translate(${tx});
+        animation-delay:${Math.random()*.2}s;
+        animation-duration:${.5+Math.random()*.4}s;
+      `;
+      fw.appendChild(s);
+    }
+    document.body.appendChild(fw);
+    setTimeout(() => fw.remove(), 1200);
+  }
+  bang();
+  const id = setInterval(bang, 800);
+  setTimeout(() => clearInterval(id), 6000);
+}
+</script>
+</body>
+</html>
